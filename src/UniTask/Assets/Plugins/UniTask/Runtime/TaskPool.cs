@@ -14,6 +14,7 @@ namespace Cysharp.Threading.Tasks
         internal static int MaxPoolSize;
 
         // avoid to use ConcurrentDictionary for safety of WebGL build.
+        //只见到了注册 没看到使用 应该是别的地方比如分配追踪器去反射调用
         static Dictionary<Type, Func<int>> sizes = new Dictionary<Type, Func<int>>();
 
         static TaskPool()
@@ -66,12 +67,19 @@ namespace Cysharp.Threading.Tasks
     }
 
     // mutable struct, don't mark readonly.
+    /// <summary>
+    /// 池就是一个前插法的链表
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
     [StructLayout(LayoutKind.Auto)]
     public struct TaskPool<T>
         where T : class, ITaskPoolNode<T>
     {
         int gate;
         int size;
+        /// <summary>
+        /// 头元素
+        /// </summary>
         T root;
 
         public int Size => size;
@@ -79,6 +87,7 @@ namespace Cysharp.Threading.Tasks
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool TryPop(out T result)
         {
+            //如果是锁空闲拿到了锁
             if (Interlocked.CompareExchange(ref gate, 1, 0) == 0)
             {
                 var v = root;

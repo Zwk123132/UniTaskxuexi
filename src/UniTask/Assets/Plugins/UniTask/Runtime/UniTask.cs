@@ -56,7 +56,7 @@ namespace Cysharp.Threading.Tasks
         }
 
         [DebuggerHidden]
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        [MethodImpl(MethodImplOptions. AggressiveInlining)]
         public Awaiter GetAwaiter()
         {
             return new Awaiter(this);

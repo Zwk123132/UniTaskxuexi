@@ -12,13 +12,13 @@ namespace Cysharp.Threading.Tasks
 {
     public enum UniTaskStatus
     {
-        /// <summary>The operation has not yet completed.</summary>
+        /// <summary>操作尚未完成</summary>
         Pending = 0,
-        /// <summary>The operation completed successfully.</summary>
+        /// <summary>操作完成</summary>
         Succeeded = 1,
-        /// <summary>The operation completed with an error.</summary>
+        /// <summary>操作异常</summary>
         Faulted = 2,
-        /// <summary>The operation completed due to cancellation.</summary>
+        /// <summary>操作已取消</summary>
         Canceled = 3
     }
 

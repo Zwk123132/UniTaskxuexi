@@ -25,7 +25,7 @@ namespace NetCoreSandbox
 
 
             // OK.
-            await FooAsync(10, cts.Token);
+            await FooAsync(10000, cts.Token);
 
             // NG(Compiler Error)
             // await FooAsync(10);

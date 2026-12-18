@@ -12,6 +12,9 @@ namespace Cysharp.Threading.Tasks.CompilerServices
     [StructLayout(LayoutKind.Auto)]
     public struct AsyncUniTaskMethodBuilder
     {
+        /// <summary>
+        /// 状态机
+        /// </summary>
         IStateMachineRunnerPromise runnerPromise;
         Exception ex;
 
